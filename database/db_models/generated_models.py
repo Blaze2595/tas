@@ -112,6 +112,20 @@ t_statusmaster = Table(
 )
 
 
+class Travelrequestflow(Base):
+    __tablename__ = 'travelrequestflow'
+    __table_args__ = (
+        PrimaryKeyConstraint('travelrequestflowid', name='travelrequestflow_pkey'),
+    )
+
+    travelrequestflowid: Mapped[int] = mapped_column(Integer, Identity(always=True, start=1, increment=1, minvalue=1, maxvalue=2147483647, cycle=False, cache=1), primary_key=True, autoincrement=True)
+    travelrequestid: Mapped[int] = mapped_column(Integer, nullable=False)
+    fromid: Mapped[int] = mapped_column(Integer, nullable=False)
+    toid: Mapped[int] = mapped_column(Integer, nullable=False)
+    status: Mapped[int] = mapped_column(Integer, nullable=False)
+    comments: Mapped[Optional[str]] = mapped_column(String(100))
+
+
 class Travelrequestmaster(Base):
     __tablename__ = 'travelrequestmaster'
     __table_args__ = (
@@ -123,7 +137,6 @@ class Travelrequestmaster(Base):
     employeeid: Mapped[str] = mapped_column(String(10), nullable=False)
     traveltype: Mapped[str] = mapped_column(String(1), nullable=False)
     accomadationrequired: Mapped[sqlalchemy.dialects.postgresql.bitstring.BitString] = mapped_column(BIT(1), nullable=False)
-    accomodationrequired: Mapped[sqlalchemy.dialects.postgresql.bitstring.BitString] = mapped_column(BIT(1), nullable=False)
     ownarrangement: Mapped[sqlalchemy.dialects.postgresql.bitstring.BitString] = mapped_column(BIT(1), nullable=False)
     travelpurpose: Mapped[str] = mapped_column(String(500), nullable=False)
     assistantsid: Mapped[Optional[str]] = mapped_column(String(10))

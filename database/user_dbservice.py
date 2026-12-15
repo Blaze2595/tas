@@ -1,10 +1,32 @@
 from database.db_models.generated_models import Users
 from database.connection import SessionLocal
+from sqlalchemy import func
+from models.user import userRequestData
 
 db = SessionLocal()
 
 def get_users():
     return db.query(Users).all()
+
+def get_users_by_username(username : str):
+    return db.query(Users).filter(func.lower(Users.username) == username.lower()).first()
+
+def add_new_user(_user :userRequestData):
+    try:
+        new_user = Users(
+            username = _user.username,
+            email = _user.email,
+            phone = _user.phone,
+            password = _user.password
+        )
+
+        db.add(new_user)
+        db.commit()
+        db.refresh(new_user)
+        return new_user
+    except Exception:
+        db.rollback()
+        raise
 
 '''
 def get_user_by_id(db, user_id):
